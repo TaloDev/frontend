@@ -21,6 +21,7 @@ export default function useGameSettings(activeGame: Game) {
           website: z.string().nullable(),
           logoUrl: z.string().nullable(),
           playerAuthActivityEnrichment: z.boolean(),
+          playerAuthAlphanumericCodes: z.boolean(),
           gameToken: z.string(),
         }),
       }),

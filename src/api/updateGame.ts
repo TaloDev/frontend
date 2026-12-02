@@ -16,6 +16,7 @@ type Data = {
   website?: string | null
   logoUrl?: string | null
   playerAuthActivityEnrichment?: boolean
+  playerAuthAlphanumericCodes?: boolean
   switcherHidden?: boolean
 }
 
