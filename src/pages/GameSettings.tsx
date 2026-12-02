@@ -35,6 +35,7 @@ const defaultSettings: Settings = {
   website: null,
   logoUrl: null,
   playerAuthActivityEnrichment: false,
+  playerAuthAlphanumericCodes: false,
 }
 
 const purgeDevPlayersRetentionOptions = [
@@ -300,6 +301,32 @@ export default function GameSettings() {
                     <br />
                     Activities like registering, logging in, updating details and merging accounts
                     are visible on the player's profile.
+                  </p>
+                </div>
+              </div>
+
+              <div className='-mx-4 h-px bg-gray-600' />
+
+              <div className='flex items-start space-x-4'>
+                <div>
+                  {!settingsLoaded && (
+                    <div className='mx-4'>
+                      <Loading size={32} thickness={180} />
+                    </div>
+                  )}
+                  {settingsLoaded && (
+                    <Toggle
+                      id='player-auth-alphanumeric-codes'
+                      className='mt-1'
+                      enabled={settings.playerAuthAlphanumericCodes}
+                      onToggle={(val) => updateSetting('playerAuthAlphanumericCodes', val)}
+                    />
+                  )}
+                </div>
+                <div className='space-y-1'>
+                  <p className='font-medium'>Alphanumeric player auth codes</p>
+                  <p className='text-sm'>
+                    Use a mix of 6 letters and numbers for verification and password reset codes.
                   </p>
                 </div>
               </div>
