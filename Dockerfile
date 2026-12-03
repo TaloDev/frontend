@@ -8,6 +8,7 @@ RUN sed -n 's/^VITE_[^=]*=\${\([A-Z_][A-Z0-9_]*\)}[[:space:]]*$/\1/p' .env.produ
 
 RUN pnpm runtime set node 26 -g
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
+ARG SENTRY_RELEASE
 RUN pnpm build
 
 FROM caddy:2-alpine
