@@ -2,8 +2,17 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vitest/config'
 
+process.env.VITE_SENTRY_RELEASE =
+  process.env.SENTRY_RELEASE ??
+  process.env.CF_PAGES_COMMIT_SHA ??
+  process.env.WORKERS_CI_COMMIT_SHA ??
+  ''
+
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  build: {
+    sourcemap: process.env.ENABLE_SOURCEMAPS === 'true',
+  },
   server: {
     host: '0.0.0.0',
     port: 8080,

@@ -15,6 +15,7 @@ if (dsn?.startsWith('http')) {
   Sentry.init({
     dsn,
     environment: getEnv('VITE_SENTRY_ENV'),
+    release: getEnv('VITE_SENTRY_RELEASE'),
   })
 }
 
