@@ -35,4 +35,4 @@ jobs:
           SENTRY_PROJECT: ${{ secrets.SENTRY_PROJECT }}
         with:
           environment: prod
-          sourcemaps: './build'
+          sourcemaps: './dist'
