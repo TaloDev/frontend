@@ -140,7 +140,9 @@ describe('<EventCatalogue />', () => {
     renderPage(event, { type: UserType.ADMIN })
 
     await screen.findByText('Open inventory')
-    axiosMock.onDelete('http://talo.api/games/1/events/purge').replyOnce(200, { purged: 3 })
+    axiosMock
+      .onDelete('http://talo.api/games/1/events/purge')
+      .replyOnce(200, { queued: true, count: 3 })
 
     const confirmMock = vi.spyOn(window, 'confirm').mockImplementation(() => true)
 
@@ -153,7 +155,7 @@ describe('<EventCatalogue />', () => {
     expect(confirmMock).toHaveBeenCalledWith(
       "Are you sure you want to purge all 'Open inventory' events? This action cannot be undone.",
     )
-    expect(await screen.findByText('Purged 3 events')).toBeInTheDocument()
+    expect(await screen.findByText('3 events queued for purging')).toBeInTheDocument()
 
     confirmMock.mockRestore()
   })

@@ -85,10 +85,11 @@ function EventCatalogue() {
     }
 
     try {
-      const { purged } = await purgeEvents(activeGame.id, event.name)
+      const { count } = await purgeEvents(activeGame.id, event.name)
       await mutate()
       setPage(0)
-      toast.trigger(`Purged ${purged.toLocaleString()} events`, ToastType.SUCCESS)
+      const label = count === 1 ? 'event' : 'events'
+      toast.trigger(`${count.toLocaleString()} ${label} queued for purging`, ToastType.SUCCESS)
     } catch {
       toast.trigger('Something went wrong while purging events', ToastType.ERROR)
     }
