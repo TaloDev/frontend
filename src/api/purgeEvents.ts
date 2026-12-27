@@ -6,6 +6,7 @@ export const purgeEvents = makeValidatedRequest(
   (gameId: number, eventName: string) =>
     api.delete(`/games/${gameId}/events/purge`, { params: { eventName } }),
   z.object({
-    purged: z.number(),
+    queued: z.boolean(),
+    count: z.number(),
   }),
 )
